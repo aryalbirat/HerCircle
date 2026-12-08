@@ -1,89 +1,41 @@
-import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
-import { FaLocationDot } from "react-icons/fa6";
-import { MdEmail } from "react-icons/md";
-import { useNavigate } from "react-router-dom";
+import { Heart, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function Footer() {
-  const navigate = useNavigate();
-
   return (
-    <footer id="contact" className="bg-stone-300 text-gray-800 pt-16 pb-6 px-6 md:px-20">
+    <footer className="bg-white border-t border-[#EFE7EB] mt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-plum-700 text-white flex items-center justify-center">
+              <Heart className="w-3.5 h-3.5 fill-current" />
+            </span>
+            <span className="font-display font-bold text-gray-900">HerCircle</span>
+            <span className="text-xs text-gray-400">· Safe Health Community</span>
+          </div>
 
-      {/* TOP SECTION */}
-      <div className="grid md:grid-cols-4 gap-10">
+          <div className="flex items-center gap-5 text-sm text-gray-500">
+            <Link to="/" className="hover:text-plum-700 transition">
+              Community
+            </Link>
+            <Link to="/resources" className="hover:text-plum-700 transition">
+              Health Library
+            </Link>
+            <Link to="/register" className="hover:text-plum-700 transition">
+              Join Anonymously
+            </Link>
+          </div>
+        </div>
 
-        {/* LOGO + DESCRIPTION */}
-        <div>
-          <h2 className="text-2xl font-bold text-black mb-4">
-            MindCare
-          </h2>
-
-          <p className="text-sm leading-relaxed">
-            At MindCare, we understand that life’s challenges can feel overwhelming. 
-            Our team provides compassionate support and expert care to help you 
-            achieve better mental well-being.
+        <div className="p-3.5 rounded-xl bg-[#FAF8F9] border border-[#EFE7EB] flex items-start gap-2.5 text-xs text-gray-500 leading-relaxed">
+          <ShieldCheck className="w-4 h-4 text-plum-700 shrink-0 mt-0.5" />
+          <p>
+            HerCircle is a private, peer-supported health awareness platform. Verified expert
+            responses provide general educational guidance and are not a substitute for
+            professional medical diagnosis or emergency care.
           </p>
         </div>
-
-        {/* COMPANY */}
-        <div>
-          <h3 className="font-semibold text-lg mb-4 text-black">Our Services</h3>
-          <ul className="space-y-2 text-sm">
-            <li className="hover:text-orange-600 cursor-pointer"> <span onClick={() => navigate("/individual-therapy")}> Individual Therapy </ span> </li>
-            <li className="hover:text-orange-600 cursor-pointer"> <span onClick={() => navigate("/couples-counseling")}> Couples Counseling </ span> </li>
-            <li className="hover:text-orange-600 cursor-pointer"> <span onClick={() => navigate("/resources")}> Mental Resources </ span> </li>
-            <li className="hover:text-orange-600 cursor-pointer"> <span onClick={() => navigate("/stress-management")}> Stress Management </ span> </li>
-            <li className="hover:text-orange-600 cursor-pointer"> <span onClick={() => navigate("/depression-therapy")}> Depression Therapy </ span> </li>
-          </ul>
-        </div>
-
-        {/* SERVICES */}
-        <div>
-          <h3 className="font-semibold text-lg mb-4 text-black">Quick Links</h3>
-          <ul className="space-y-2 text-sm">
-            <li className="hover:text-orange-600 cursor-pointer"> <span onClick={() => navigate("/")}> Home </ span></li>
-            <li className="hover:text-orange-600 cursor-pointer">Services</li>
-            <li className="hover:text-orange-600 cursor-pointer"> <span onClick={() => navigate("/AboutUs")}> About Us </ span></li>
-          </ul>
-        </div>
-
-        {/* CONTACT */}
-        <div>
-          <h3 className="font-semibold text-lg mb-4 text-black">Contact</h3>
-
-          <div className="flex items-start gap-2 mb-3">
-            <FaLocationDot className="text-black hover:text-orange-600 mt-1" />
-            <p className="text-sm">10 S Main St, Kurunegala, Sri Lanka</p>
-          </div>
-
-          <div className="flex items-start gap-2 mb-4">
-            <MdEmail className="text-black hover:text-orange-600 mt-1" />
-            <p className="text-sm">contact@mindcare.com</p>
-          </div>
-
-          {/* Social Icons */}
-          <div className="flex gap-4 mt-2 text-lg">
-            <FaFacebookF className="cursor-pointer hover:text-orange-600" />
-            <FaTwitter className="cursor-pointer hover:text-orange-600" />
-            <FaInstagram className="cursor-pointer hover:text-orange-600" />
-            <FaYoutube className="cursor-pointer hover:text-orange-600" />
-          </div>
-        </div>
-
       </div>
-
-      {/* DIVIDER */}
-      <div className="border-t mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-sm">
-
-        <p>© 2026 MindCare. All rights reserved.</p>
-
-        <div className="flex gap-6 mt-4 md:mt-0">
-          <span className="hover:text-orange-600 cursor-pointer">Terms & Conditions</span>
-          <span className="hover:text-orange-600 cursor-pointer">Privacy Policy</span>
-        </div>
-
-      </div>
-
     </footer>
   );
 }

@@ -1,355 +1,269 @@
-import { useState, useEffect } from "react";
-import { FaBars, FaTimes, FaChevronDown } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import {
+  BookOpen,
+  Heart,
+  LogOut,
+  Menu,
+  MessageSquareHeart,
+  Plus,
+  Shield,
+  Stethoscope,
+  UserCircle,
+  X
+} from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
-
-function Navbar({ onLoginClick }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-
+function Navbar({ onOpenCreatePost }) {
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const [user, setUser] = useState(null);
-
-  const [profileOpen, setProfileOpen] = useState(false);
-
-  useEffect(() => {
-    const updateUser = () => {
-      const storedUser = localStorage.getItem("user");
-      setUser(storedUser ? JSON.parse(storedUser) : null);
-    };
-
-    updateUser();
-
-    window.addEventListener("storage", updateUser);
-
-    return () => window.removeEventListener("storage", updateUser);
-  }, []);
+  const handleAskClick = () => {
+    setMobileOpen(false);
+    if (onOpenCreatePost) {
+      onOpenCreatePost();
+    } else {
+      navigate("/?compose=1");
+    }
+  };
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    localStorage.removeItem("role");
-
-    setUser(null);
+    logout();
+    setMobileOpen(false);
     navigate("/");
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleClickOutside = () => {
-      setDropdownOpen(false); // services
-      setProfileOpen(false);  // profile
-    };
-
-    window.addEventListener("click", handleClickOutside);
-
-    return () => {
-      window.removeEventListener("click", handleClickOutside);
-    };
-  }, []);
+  const navLinkClass = ({ isActive }) =>
+    `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition ${
+      isActive
+        ? "bg-plum-50 text-plum-700"
+        : "text-gray-600 hover:text-plum-700 hover:bg-plum-50/60"
+    }`;
 
   return (
-    <nav
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrolled ? "bg-stone-950 shadow-md text-white" : "text-white"
-        }`}
-    >
-      <div className="flex justify-between items-center px-6 md:px-20 py-4">
-
-        {/* Logo */}
-        <h1
-          onClick={() => navigate("/")}
-          className="text-2xl font-bold text-orange-500 cursor-pointer md:ml-20"
-        >
-          MindCare
-        </h1>
-
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-10 font-bold">
-
-          <button onClick={() => navigate("/")} className="hover:text-orange-500">
-            Home
-          </button>
-
-          {/* SERVICES DROPDOWN */}
-          <div className="relative">
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setDropdownOpen(!dropdownOpen);
-              }}
-              className="inline-flex items-center gap-2 hover:text-orange-500"
-            >
-              Services
-              <FaChevronDown
-                className={`transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""
-                  }`}
-              />
-            </button>
-
-            {/* Dropdown */}
-            {dropdownOpen && (
-              <div className="absolute top-10 left-0 mt-2 bg-orange-950 text-white rounded-lg shadow-lg w-56 py-2 z-50">
-
-                <button
-                  onClick={() => {
-                    navigate("/individual-therapy");
-                    setDropdownOpen(false);
-                  }}
-                  className="block w-full text-left px-4 py-2 hover:bg-orange-700"
-                >
-                  Individual Therapy
-                </button>
-
-                <button
-                  onClick={() => {
-                    navigate("/couples-counseling");
-                    setDropdownOpen(false);
-                  }}
-                  className="block w-full text-left px-4 py-2 hover:bg-orange-700"
-                >
-                  Couples Counseling
-                </button>
-
-                <button
-                  onClick={() => {
-                    navigate("/stress-management");
-                    setDropdownOpen(false);
-                  }}
-                  className="block w-full text-left px-4 py-2 hover:bg-orange-700"
-                >
-                  Stress Management
-                </button>
-
-                <button
-                  onClick={() => {
-                    navigate("/depression-therapy");
-                    setDropdownOpen(false);
-                  }}
-                  className="block w-full text-left px-4 py-2 hover:bg-orange-700"
-                >
-                  Depression Therapy
-                </button>
-
-                <button
-                  onClick={() => {
-                    navigate("/resources");
-                    setDropdownOpen(false);
-                  }}
-                  className="block w-full text-left px-4 py-2 hover:bg-orange-700"
-                >
-                  Mental Resources
-                </button>
-
-              </div>
-            )}
-          </div>
-
-          <button onClick={() => navigate("/AboutUs")} className="hover:text-orange-500">
-            About Us
-          </button>
-
-          {!user ? (
-            <button
-              onClick={onLoginClick}
-              className="bg-orange-700 text-white px-5 py-2 rounded hover:bg-orange-600 transition"
-            >
-              Login
-            </button>
-          ) : (
-            <div className="flex items-center gap-4">
-
-              {/* LOGIN BUTTON (always separate) */}
-              {!user ? (
-                <button
-                  onClick={onLoginClick}
-                  className="bg-orange-950 text-white px-5 py-2 rounded-lg hover:bg-orange-600 transition"
-                >
-                  Login
-                </button>
-              ) : (
-                <div className="flex items-center gap-4">
-
-                  <div className="relative">
-
-                    <img
-                      src={
-                        user?.profilePic
-                          ? `http://localhost:8070/uploads/${user.profilePic}`
-                          : "https://i.pravatar.cc/40"
-                      }
-                      onError={(e) => {
-                        e.target.src = "https://i.pravatar.cc/40";
-                      }}
-                      alt="profile"
-                      loading="lazy"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setProfileOpen(!profileOpen);
-                      }}
-                      className="w-10 h-10 rounded-full object-cover cursor-pointer border-2 border-white hover:scale-105 transition"
-                    />
-
-                    {profileOpen && (
-                      <div className="absolute right-0 mt-3 bg-orange-950 text-white rounded-xl shadow-lg w-56 py-3 z-50">
-
-                        {/* 🔥 Welcome text */}
-                        <p className="px-5 pb-2 text-sm text-gray-300">
-                          Welcome back,{" "}
-                          <span className="text-orange-400 font-semibold">
-                            {user.name}
-                          </span>
-                        </p>
-
-                        <hr className="border-gray-700 mb-2" />
-
-                        <button
-                          onClick={() => {
-                            navigate("/profile");
-                            setProfileOpen(false);
-                          }}
-                          className="block w-full text-left px-5 py-2 hover:bg-orange-600"
-                        >
-                          Your Profile
-                        </button>
-                        
-                        <button
-                          onClick={() => {
-                            navigate("/resource");
-                            setProfileOpen(false);
-                          }}
-                          className="block w-full text-left px-5 py-2 hover:bg-orange-600"
-                        >
-                          Resources
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            handleLogout();
-                            setProfileOpen(false);
-                          }}
-                          className="block w-full text-left px-5 py-2 hover:bg-orange-600 text-red-300"
-                        >
-                          Logout
-                        </button>
-
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#EFE7EB]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Brand */}
+        <div className="flex items-center gap-6">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 rounded-xl bg-plum-700 text-white flex items-center justify-center shadow-sm group-hover:bg-plum-800 transition">
+              <Heart className="w-5 h-5 fill-current" />
             </div>
+            <div className="leading-tight">
+              <span className="font-display font-bold text-lg text-gray-900 tracking-tight block">
+                HerCircle
+              </span>
+              <span className="text-[11px] text-gray-400 font-medium hidden sm:block">
+                Anonymous Health Circle
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1">
+            <NavLink to="/" end className={navLinkClass}>
+              <MessageSquareHeart className="w-4 h-4" />
+              Community
+            </NavLink>
+
+            <NavLink to="/resources" className={navLinkClass}>
+              <BookOpen className="w-4 h-4" />
+              Health Library
+            </NavLink>
+
+            {user?.role === "expert" && (
+              <NavLink to="/expert" className={navLinkClass}>
+                <Stethoscope className="w-4 h-4 text-expert-700" />
+                <span>Expert Portal</span>
+                {user.approvalStatus !== "approved" && (
+                  <span
+                    className={`ml-1 px-2 py-0.5 text-[11px] font-semibold rounded-full ${
+                      user.approvalStatus === "rejected"
+                        ? "bg-rose-100 text-rose-700"
+                        : "bg-amber-100 text-amber-800"
+                    }`}
+                  >
+                    {user.approvalStatus === "rejected" ? "Rejected" : "Pending"}
+                  </span>
+                )}
+              </NavLink>
+            )}
+
+            {user?.role === "admin" && (
+              <NavLink to="/admin" className={navLinkClass}>
+                <Shield className="w-4 h-4 text-plum-700" />
+                Admin Console
+              </NavLink>
+            )}
+          </nav>
+        </div>
+
+        {/* Desktop Right Actions */}
+        <div className="hidden md:flex items-center gap-2.5">
+          {user?.role === "user" && (
+            <button onClick={handleAskClick} className="hc-btn-primary">
+              <Plus className="w-4 h-4" />
+              Ask Anonymously
+            </button>
           )}
 
-        </div>
-
-        {/* Mobile Icon */}
-        <div className="md:hidden text-2xl cursor-pointer" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <FaTimes /> : <FaBars />}
-        </div>
-
-      </div>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-stone-950 text-white flex flex-col items-center gap-4 py-6">
-
-          <button onClick={() => navigate("/")} className="hover:text-orange-500">
-            Home
-          </button>
-
-          {/* Services */}
-          <div className="flex flex-col items-center gap-2">
-            <p className="font-semibold">Services</p>
-
-            <button onClick={() => navigate("/individual-therapy")} className="text-sm hover:text-orange-400">
-              Individual Therapy
-            </button>
-
-            <button onClick={() => navigate("/couples-counseling")} className="text-sm hover:text-orange-400">
-              Couples Counseling
-            </button>
-
-            <button onClick={() => navigate("/stress-management")} className="text-sm hover:text-orange-400">
-              Stress Management
-            </button>
-
-            <button onClick={() => navigate("/depression-therapy")} className="text-sm hover:text-orange-400">
-              Depression Therapy
-            </button>
-
-            <button onClick={() => navigate("/resources")} className="text-sm hover:text-orange-400">
-              Mental Resources
-            </button>
-          </div>
-
-          <button onClick={() => navigate("/AboutUs")} className="hover:text-orange-500">
-            About Us
-          </button>
-
-          {/* 🔥 AUTH SECTION */}
-          {!user ? (
-            <button
-              onClick={onLoginClick}
-              className="bg-orange-950 px-6 py-2 rounded-lg hover:bg-orange-600 transition mt-2"
-            >
-              Login
-            </button>
-          ) : (
-            <div className="flex flex-col items-center gap-3 mt-3">
-
-              {/* Avatar */}
-              <img
-                src={
-                  user?.profilePic
-                    ? `http://localhost:8070/uploads/${user.profilePic}`
-                    : "https://i.pravatar.cc/60"
+          {user ? (
+            <>
+              <NavLink
+                to="/profile"
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium border transition ${
+                    isActive
+                      ? "border-plum-200 bg-plum-50 text-plum-700"
+                      : "border-[#EFE7EB] bg-white text-gray-700 hover:bg-gray-50"
+                  }`
                 }
-                onError={(e) => {
-                  e.target.src = "https://i.pravatar.cc/60";
-                }}
-                alt="profile"
-                loading="lazy"
-                className="w-14 h-14 rounded-full border-2 border-white object-cover"
-              />
-
-              {/* Menu Items */}
-              <button
-                onClick={() => navigate("/profile")}
-                className="hover:text-orange-400"
               >
-                Your Profile
-              </button>
-
-              <button
-                onClick={() => navigate("/resource")}
-                className="hover:text-orange-400"
-              >
-                Resources
-              </button>
+                <UserCircle className="w-4 h-4 text-gray-500" />
+                <span className="max-w-[120px] truncate">{user.name}</span>
+                <span
+                  className={`px-2 py-0.5 text-[11px] font-semibold rounded-full capitalize ${
+                    user.role === "expert"
+                      ? "bg-expert-50 text-expert-700 border border-expert-100"
+                      : user.role === "admin"
+                      ? "bg-plum-50 text-plum-700 border border-plum-200"
+                      : "bg-gray-100 text-gray-600"
+                  }`}
+                >
+                  {user.role}
+                </span>
+              </NavLink>
 
               <button
                 onClick={handleLogout}
-                className="text-red-400 hover:text-red-500"
+                title="Log out"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-rose-700 hover:bg-rose-50 transition"
               >
-                Logout
+                <LogOut className="w-4 h-4" />
+                <span>Logout</span>
               </button>
-            </div>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="hc-btn-secondary">
+                Log in
+              </Link>
+              <Link to="/register" className="hc-btn-primary">
+                Sign Up
+              </Link>
+            </>
+          )}
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          className="md:hidden p-2 rounded-xl border border-[#EFE7EB] text-gray-700 hover:bg-plum-50"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-[#EFE7EB] bg-white px-4 py-4 space-y-2">
+          <NavLink
+            to="/"
+            end
+            onClick={() => setMobileOpen(false)}
+            className={navLinkClass}
+          >
+            <MessageSquareHeart className="w-4 h-4" />
+            Community
+          </NavLink>
+
+          <NavLink
+            to="/resources"
+            onClick={() => setMobileOpen(false)}
+            className={navLinkClass}
+          >
+            <BookOpen className="w-4 h-4" />
+            Health Library
+          </NavLink>
+
+          {user?.role === "expert" && (
+            <NavLink
+              to="/expert"
+              onClick={() => setMobileOpen(false)}
+              className={navLinkClass}
+            >
+              <Stethoscope className="w-4 h-4 text-expert-700" />
+              <span>Expert Portal</span>
+              {user.approvalStatus !== "approved" && (
+                <span className="ml-1 px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-100 text-amber-800">
+                  {user.approvalStatus === "rejected" ? "Rejected" : "Pending"}
+                </span>
+              )}
+            </NavLink>
           )}
 
+          {user?.role === "admin" && (
+            <NavLink
+              to="/admin"
+              onClick={() => setMobileOpen(false)}
+              className={navLinkClass}
+            >
+              <Shield className="w-4 h-4 text-plum-700" />
+              Admin Console
+            </NavLink>
+          )}
+
+          {user?.role === "user" && (
+            <button onClick={handleAskClick} className="hc-btn-primary w-full mt-2">
+              <Plus className="w-4 h-4" />
+              Ask Anonymously
+            </button>
+          )}
+
+          <div className="pt-3 mt-3 border-t border-[#EFE7EB] flex flex-col gap-2">
+            {user ? (
+              <>
+                <Link
+                  to="/profile"
+                  onClick={() => setMobileOpen(false)}
+                  className="hc-btn-secondary w-full justify-start"
+                >
+                  <UserCircle className="w-4 h-4" />
+                  Account ({user.name})
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 text-sm font-medium"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Logout
+                </button>
+              </>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  to="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="hc-btn-secondary w-full"
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={() => setMobileOpen(false)}
+                  className="hc-btn-primary w-full"
+                >
+                  Sign Up
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }
 
