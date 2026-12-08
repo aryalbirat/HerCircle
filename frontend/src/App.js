@@ -1,103 +1,73 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-import Home from "./pages/Home";
-import AboutUs from "./pages/AboutUs";
-import Individual from "./pages/Individual";
-import Couples from "./pages/Couples";
-import Stress from "./pages/Stress";
-import Depression from "./pages/Depression";
-import Resources from "./pages/Resources";
-import Profile from "./pages/Profile";
-import AddResource from "./pages/Resource";
-
+import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import RoleRoute from "./components/RoleRoute";
 
-import AdminDashboard from "./pages/admin/AdminDashboard";
-//import Students from "./pages/admin/Students";
-import AddStudent from "./pages/admin/AddStudent";
-import ViewStudents from "./pages/admin/ViewStudents";
-import EditStudent from "./pages/admin/EditStudent";
-import AddCounselor from "./pages/admin/AddCounselor";
-import ViewCounselors from './pages/admin/ViewCounselors';
-import EditCounselor from './pages/admin/EditCounselor';
-import AdminProfile from "./pages/admin/AdminProfile";
-import Resource from "./pages/admin/Resources.js";
-
-
+import CommunityFeed from "./pages/CommunityFeed";
+import PostDetail from "./pages/PostDetail";
+import HealthLibrary from "./pages/HealthLibrary";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Profile from "./pages/Profile";
+import ExpertDashboard from "./pages/ExpertDashboard";
+import AdminConsole from "./pages/AdminConsole";
 
 function App() {
   return (
-    <Router>
-      <Routes>
+    <AuthProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<CommunityFeed />} />
+          <Route path="/post/:id" element={<PostDetail />} />
+          <Route path="/resources" element={<HealthLibrary />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
-        {/* Public */}
-        <Route path="/" element={<Home />} />
-        <Route path="/AboutUs" element={<AboutUs />} />
-        <Route path="/individual-therapy" element={<Individual />} />
-        <Route path="/couples-counseling" element={<Couples />} />
-        <Route path="/stress-management" element={<Stress />} />
-        <Route path="/depression-therapy" element={<Depression />} />
-        <Route path="/resources" element={<Resources />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route path="/admin" element={<AdminDashboard />} />
+          <Route
+            path="/expert"
+            element={
+              <RoleRoute allowedRoles={["expert"]}>
+                <ExpertDashboard />
+              </RoleRoute>
+            }
+          />
 
-        <Route path="/admin/students/add" element={<AddStudent />} />
-        <Route path="/admin/students" element={<ViewStudents />} />
-        <Route path="/admin/students/edit/:id" element={<EditStudent />} />
+          <Route
+            path="/admin"
+            element={
+              <RoleRoute allowedRoles={["admin"]}>
+                <AdminConsole />
+              </RoleRoute>
+            }
+          />
 
-        <Route path="/admin/counselors/add" element={<AddCounselor />} />
-        <Route path="/admin/counselors" element={<ViewCounselors />} />
-        <Route path="/admin/counselors/edit/:id" element={<EditCounselor />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
 
-        <Route path="/admin/profile" element={<AdminProfile />} />
-        <Route path="/admin/resources" element={<Resource />} />
-
-
-        {/* Protected */}
-        <Route
-          path="/Resource"
-          element={
-            <ProtectedRoute>
-              <AddResource />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute>
-              <AdminDashboard />
-            </ProtectedRoute>
-          }
-        />
-        
-      </Routes>
-      <ToastContainer
+        <ToastContainer
           position="bottom-right"
-          autoClose={3000}
+          autoClose={3200}
           hideProgressBar={false}
           newestOnTop
           closeOnClick
           pauseOnHover
-          theme="dark"
-          toastClassName="rounded-xl"
+          theme="light"
+          toastClassName="rounded-xl border border-[#EFE7EB] shadow-md text-sm"
         />
-        
-    </Router>
-
-    
+      </Router>
+    </AuthProvider>
   );
 }
 
