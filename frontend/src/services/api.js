@@ -1,11 +1,11 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://localhost:8070/api"
+  baseURL: process.env.REACT_APP_API_URL || "http://localhost:8070/api"
 });
 
 API.interceptors.request.use((req) => {
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("hc_token") || localStorage.getItem("token");
 
   if (token) {
     req.headers.Authorization = `Bearer ${token}`;
