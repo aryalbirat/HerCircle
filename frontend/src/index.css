@@ -1,79 +1,51 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.premium-card {
-  @apply bg-white dark:bg-gray-800
-  border border-gray-200 dark:border-gray-700
-  rounded-xl
-  shadow-sm
-  hover:shadow-md
-  transition;
+@layer base {
+  body {
+    margin: 0;
+    background-color: #FAF8F9;
+    color: #1F1720;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
 }
 
-/* 🔥 CLEAN MODERN CALENDAR */
+@layer components {
+  .hc-card {
+    @apply bg-white border border-[#EFE7EB] rounded-2xl shadow-sm;
+  }
 
-.custom-calendar {
-  border: none !important;
-  width: 100%;
-  font-family: inherit;
+  .hc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-plum-700 text-white text-sm font-semibold hover:bg-plum-800 transition focus:outline-none focus:ring-2 focus:ring-plum-700/30 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .hc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#EFE7EB] text-gray-700 text-sm font-medium hover:bg-plum-50 hover:text-plum-700 hover:border-plum-200 transition focus:outline-none focus:ring-2 focus:ring-plum-700/20 disabled:opacity-60;
+  }
+
+  .hc-input {
+    @apply w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#EFE7EB] text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-plum-700/20 focus:border-plum-700 transition;
+  }
 }
 
-.react-calendar__tile {
-  border-radius: 10px;
-  padding: 10px 0;
-  transition: 0.2s;
-}
-
-.react-calendar__tile:hover {
-  background: #f3f4f6;
-}
-
-.react-calendar__tile--active {
-  background: #5b3df5 !important;
-  color: white;
-  border-radius: 50%;
-}
-
-.react-calendar__navigation {
-  display: none; /* 🔥 hide top navigation */
-}
-
-.react-calendar__month-view__weekdays {
-  text-transform: uppercase;
-  font-size: 12px;
-  color: #9ca3af;
-}
-
-.react-calendar__month-view__days__day {
-  font-weight: 500;
-  color: #374151;
-}
-
-/* smooth modern scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 10px;
+  background: #DFD3DA;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: #C4B0BC;
 }
